@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Каталог комедий</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Название</th>
+            <th>Год</th>
+            <th>Режиссёр</th>
+            <th>Поджанр</th>
+            <th>Оценка</th>
+        </tr>
+        {% for comedy in comedies %}
+            <tr>
+                <td><a href="{{ path('comedy_show', {id: comedy.id}) }}">{{ comedy.title }}</a></td>
+                <td>{{ comedy.year }}</td>
+                <td>{{ comedy.director.name }}</td>
+                <td>{{ comedy.subgenre.name }}</td>
+                <td>{{ comedy.rating }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Комедий пока нет.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}

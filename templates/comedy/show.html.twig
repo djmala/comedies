@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ comedy.title }}{% endblock %}
+
+{% block body %}
+    <h1>{{ comedy.title }}</h1>
+    {% if comedy.poster %}
+        <img src="{{ app.request.basePath }}/uploads/posters/{{ comedy.poster }}" alt="Постер фильма {{ comedy.title }}" width="180">
+    {% endif %}
+    <p>Описание: {{ comedy.description }}</p>
+    <p>Год: {{ comedy.year }}</p>
+    <p>Длительность: {{ comedy.duration }} мин.</p>
+    <p>Оценка: {{ comedy.rating }} из 10</p>
+    <p>Режиссёр: {{ comedy.director.name }}</p>
+    <p>Поджанр: {{ comedy.subgenre.name }}</p>
+    <a href="{{ path('comedy_edit', {id: comedy.id}) }}">Редактировать</a>
+    <form action="{{ path('comedy_delete', {id: comedy.id}) }}" method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('delete_comedy_' ~ comedy.id) }}">
+        <button type="submit">Удалить</button>
+    </form>
+{% endblock %}
